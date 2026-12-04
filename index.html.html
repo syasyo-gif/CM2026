@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Terima Kasih, Creative Media HMJA!</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Plus Jakarta Sans, Space Grotesk & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            studio: {
+              bg: '#0B0B0F',
+              card: '#14141C',
+              cardHover: '#1B1B26',
+              border: 'rgba(255, 255, 255, 0.09)',
+              text: '#F6F4EF',
+              muted: '#9CA3AF',
+              lime: '#D4FF00',
+              violet: '#A78BFA',
+              cyan: '#38BDF8',
+              coral: '#FF6B4A',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #060609;
+      color: #F6F4EF;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    /* Main Container with Dynamic Viewport & Safe Area */
+    #story-container {
+      height: 100vh;
+      height: 100dvh;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    @media (min-width: 640px) {
+      #story-container {
+        height: 92vh;
+        height: 92dvh;
+        max-height: 860px;
+      }
+    }
+
+    /* Subtle architectural studio grid */
+    .studio-grid {
+      background-color: #0B0B0F;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Ambient Glow Blobs */
+    .ambient-glow {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(85px);
+      opacity: 0.22;
+      pointer-events: none;
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Slide Visibility & Anti-Cutout Flex Architecture */
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.32s ease;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 10;
+    }
+
+    /* Scrollable Inner Body inside Every Slide */
+    .slide-scroll-area {
+      flex: 1 1 0%;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      padding: 12px 20px 20px 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .anim-item {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .slide.active .anim-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .delay-1 { transition-delay: 0.05s; }
+    .delay-2 { transition-delay: 0.12s; }
+    .delay-3 { transition-delay: 0.19s; }
+    .delay-4 { transition-delay: 0.26s; }
+    .delay-5 { transition-delay: 0.33s; }
+
+    /* Floating pills animation */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
+      50% { transform: translateY(-5px) rotate(var(--rot, 0deg)); }
+    }
+    .float-pill { animation: floatSlow 3.6s ease-in-out infinite; }
+    .float-pill-alt { animation: floatSlow 4.2s ease-in-out infinite reverse; }
+
+    /* Progress Bar Segments */
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background-color: #D4FF00;
+      border-radius: 9999px;
+      transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .progress-segment.completed .progress-fill,
+    .progress-segment.active .progress-fill {
+      width: 100%;
+    }
+    .progress-segment.completed .progress-fill {
+      background-color: rgba(246, 244, 239, 0.85);
+    }
+
+    /* Custom Scrollbars */
+    .custom-scroll::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(212, 255, 0, 0.45);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .btn-press:active {
+      transform: scale(0.96);
+    }
+
+    input, textarea {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased">
+
+  <!-- Desktop Background Ambient Glow -->
+  <div class="hidden sm:block fixed w-[520px] h-[520px] rounded-full bg-studio-lime/10 blur-[140px] -top-24 -left-24 pointer-events-none"></div>
+  <div class="hidden sm:block fixed w-[520px] h-[520px] rounded-full bg-studio-violet/10 blur-[140px] -bottom-24 -right-24 pointer-events-none"></div>
+
+  <!-- Main Story Frame Container -->
+  <main id="story-container" class="studio-grid relative w-full sm:max-w-[440px] sm:rounded-[32px] sm:border sm:border-white/10 sm:shadow-[0_0_70px_rgba(0,0,0,0.85)] overflow-hidden flex flex-col justify-between">
+    <!-- Ambient Glow Blobs -->
+    <div id="glow-1" class="ambient-glow w-64 h-64 bg-studio-lime -top-16 -left-16"></div>
+    <div id="glow-2" class="ambient-glow w-64 h-64 bg-studio-violet -bottom-16 -right-16"></div>
+
+    <!-- Confetti Overlay Canvas -->
+    <canvas id="confetti-canvas" class="pointer-events-none absolute inset-0 z-40"></canvas>
+
+    <!-- Top Story Header & Segmented Progress Bars -->
+    <header data-no-tap class="relative z-30 px-4 pt-3.5 pb-2 bg-gradient-to-b from-studio-bg/95 via-studio-bg/75 to-transparent shrink-0">
+      <!-- 5 Segmented Progress Bars -->
+      <div class="grid grid-cols-5 gap-1.5 mb-3">
+        <button type="button" aria-label="Slide 1" class="progress-segment h-1 rounded-full bg-white/20 overflow-hidden cursor-pointer"><div class="progress-fill"></div></button>
+        <button type="button" aria-label="Slide 2" class="progress-segment h-1 rounded-full bg-white/20 overflow-hidden cursor-pointer"><div class="progress-fill"></div></button>
+        <button type="button" aria-label="Slide 3" class="progress-segment h-1 rounded-full bg-white/20 overflow-hidden cursor-pointer"><div class="progress-fill"></div></button>
+        <button type="button" aria-label="Slide 4" class="progress-segment h-1 rounded-full bg-white/20 overflow-hidden cursor-pointer"><div class="progress-fill"></div></button>
+        <button type="button" aria-label="Slide 5" class="progress-segment h-1 rounded-full bg-white/20 overflow-hidden cursor-pointer"><div class="progress-fill"></div></button>
+      </div>
+
+      <!-- Account Handle & Edit Button -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-studio-lime via-studio-cyan to-studio-violet p-[1.5px] shrink-0">
+            <div class="w-full h-full rounded-full bg-studio-bg flex items-center justify-center">
+              <svg class="w-4 h-4 text-studio-lime" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="14.31" y1="8" x2="20.05" y2="17.94"/>
+                <line x1="9.69" y1="8" x2="21.17" y2="8"/>
+                <line x1="7.38" y1="12" x2="13.12" y2="2.06"/>
+                <line x1="9.69" y1="16" x2="3.95" y2="6.06"/>
+                <line x1="14.31" y1="16" x2="2.83" y2="16"/>
+                <line x1="16.62" y1="12" x2="10.88" y2="21.94"/>
+              </svg>
+            </div>
+          </div>
+          <div class="leading-tight">
+            <div class="flex items-center gap-1.5">
+              <span class="text-xs font-bold tracking-tight text-studio-text">creative.hmja</span>
+              <span class="inline-block w-1.5 h-1.5 rounded-full bg-studio-lime"></span>
+            </div>
+            <span id="slide-counter-label" class="font-mono text-[10px] text-studio-muted">01 / 05 • COVER</span>
+          </div>
+        </div>
+
+        <!-- Floating Edit Ucapan Button (Hidden automatically when IS_EXPORTED_PUBLIC === true) -->
+        <div id="edit-trigger-wrapper" data-no-tap>
+          <button id="open-editor-btn" type="button" class="btn-press flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-studio-card/90 backdrop-blur-md border border-studio-lime/45 text-[11px] font-semibold text-studio-lime hover:bg-studio-lime hover:text-studio-bg transition-colors shadow-lg">
+            <span>✏️</span>
+            <span>Edit Ucapan</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- SLIDES VIEWPORT -->
+    <div id="slides-viewport" class="relative flex-1 min-h-0 w-full overflow-hidden">
+
+      <!-- ==========================================
+           SLIDE 1: COVER
+           ========================================== -->
+      <section class="slide active" data-slide="0">
+        <div class="slide-scroll-area custom-scroll justify-between gap-4">
+          <!-- Badge -->
+          <div class="anim-item delay-1 shrink-0">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-studio-lime/10 border border-studio-lime/30 font-mono text-[11px] font-semibold tracking-wider text-studio-lime uppercase">
+              <span class="w-1.5 h-1.5 rounded-full bg-studio-lime animate-pulse"></span>
+              HMJA • CREATIVE MEDIA
+            </span>
+          </div>
+
+          <!-- Centerpiece: Creative Studio Bounding Box -->
+          <div class="anim-item delay-2 relative my-auto py-4 flex items-center justify-center shrink-0">
+            <div class="relative w-full max-w-[310px] aspect-[4/3] rounded-2xl border-2 border-studio-violet/60 bg-studio-card/90 backdrop-blur-md p-4 flex flex-col justify-between shadow-[0_20px_50px_rgba(0,0,0,0.55)]">
+              
+              <!-- Figma Corner Handles -->
+              <span class="absolute -top-1.5 -left-1.5 w-3 h-3 bg-studio-text border-2 border-studio-violet rounded-[2px]"></span>
+              <span class="absolute -top-1.5 -right-1.5 w-3 h-3 bg-studio-text border-2 border-studio-violet rounded-[2px]"></span>
+              <span class="absolute -bottom-1.5 -left-1.5 w-3 h-3 bg-studio-text border-2 border-studio-violet rounded-[2px]"></span>
+              <span class="absolute -bottom-1.5 -right-1.5 w-3 h-3 bg-studio-text border-2 border-studio-violet rounded-[2px]"></span>
+
+              <!-- Frame Label -->
+              <div class="absolute -top-6 left-0 flex items-center gap-1.5 font-mono text-[10px] text-studio-violet">
+                <span># Appreciation_Deck.fig</span>
+              </div>
+
+              <!-- Viewfinder Top Info -->
+              <div class="flex items-center justify-between font-mono text-[10px] text-studio-muted">
+                <span class="flex items-center gap-1.5 text-studio-coral font-semibold">
+                  <span class="w-2 h-2 rounded-full bg-studio-coral animate-ping"></span>
+                  REC • CREATIVE STUDIO
+                </span>
+                <span>100% SOLID</span>
+              </div>
+
+              <!-- Floating Tags Area -->
+              <div class="relative flex-1 flex items-center justify-center my-1">
+                <!-- Center Reticle -->
+                <div class="w-24 h-16 border border-white/15 rounded-xl flex items-center justify-center relative">
+                  <div class="w-3 h-3 border-t-2 border-l-2 border-studio-lime absolute top-1.5 left-1.5"></div>
+                  <div class="w-3 h-3 border-t-2 border-r-2 border-studio-lime absolute top-1.5 right-1.5"></div>
+                  <div class="w-3 h-3 border-b-2 border-l-2 border-studio-lime absolute bottom-1.5 left-1.5"></div>
+                  <div class="w-3 h-3 border-b-2 border-r-2 border-studio-lime absolute bottom-1.5 right-1.5"></div>
+                  <span class="text-studio-lime font-mono text-xs">+</span>
+                </div>
+
+                <!-- Floating Tags -->
+                <div style="--rot: -6deg;" class="float-pill absolute top-0 left-1 px-3 py-1 rounded-full bg-studio-lime text-studio-bg font-bold text-xs shadow-lg">
+                  ✦ Desain
+                </div>
+                <div style="--rot: 5deg;" class="float-pill-alt absolute top-0 right-1 px-3 py-1 rounded-full bg-studio-cyan text-studio-bg font-bold text-xs shadow-lg">
+                  📸 Dokumentasi
+                </div>
+                <div style="--rot: 4deg;" class="float-pill absolute bottom-0 left-0 px-3 py-1 rounded-full bg-studio-violet text-studio-bg font-bold text-xs shadow-lg">
+                  📱 Konten &amp; Feeds
+                </div>
+                <div style="--rot: -3deg;" class="float-pill-alt absolute bottom-0 right-0 px-3 py-1 rounded-full bg-studio-bg border border-studio-lime/60 text-studio-lime font-mono font-semibold text-[11px] shadow-lg">
+                  ✓ Revisi Aman
+                </div>
+                <div style="--rot: 2deg;" class="float-pill absolute -bottom-3 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-studio-coral text-white font-bold text-[10px] shadow-md">
+                  ✨ Estetik
+                </div>
+              </div>
+
+              <!-- Bottom Safe Zone -->
+              <div class="flex items-center justify-between font-mono text-[10px] text-studio-muted border-t border-white/10 pt-2 mt-2">
+                <span>ARTBOARD 01/05</span>
+                <span class="text-studio-cyan">UNIVERSAL EDITION</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Title & Subtitle -->
+          <div class="space-y-2 shrink-0">
+            <h1 id="cover-title" class="anim-item delay-3 font-display text-[28px] sm:text-[34px] font-bold tracking-tight leading-[1.12] text-studio-text break-words">
+              Terima Kasih, Creative Media! ✨
+            </h1>
+            <p id="cover-subtitle" class="anim-item delay-4 text-sm sm:text-base font-medium bg-gradient-to-r from-studio-cyan to-studio-violet bg-clip-text text-transparent break-words">
+              Creative media - HMJA 2026
+            </p>
+            <div class="anim-item delay-5 pt-1 flex items-center gap-2 font-mono text-xs text-studio-muted">
+              <span class="inline-block animate-bounce text-studio-lime">👉</span>
+              <span>Geser ke kiri atau tap layar untuk mulai →</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           SLIDE 2: APRESIASI DEPARTEMEN
+           ========================================== -->
+      <section class="slide" data-slide="1">
+        <div class="slide-scroll-area custom-scroll justify-between gap-4">
+          <div class="space-y-1.5 shrink-0">
+            <span class="anim-item delay-1 inline-block font-mono text-xs font-semibold tracking-wider text-studio-cyan uppercase">
+              01 // APPRECIATION NOTE
+            </span>
+            <h2 class="anim-item delay-2 font-display text-[25px] sm:text-[30px] font-bold tracking-tight leading-[1.16] text-studio-text">
+              Wajah &amp; Nyawa Visual di Setiap Langkah HMJA.
+            </h2>
+          </div>
+
+          <!-- Main Team Appreciation Card + Highlights -->
+          <div class="my-auto flex flex-col gap-3">
+            <div class="anim-item delay-3 bg-studio-card border border-studio-border rounded-3xl p-5 shadow-xl relative overflow-hidden">
+              <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-studio-violet via-studio-cyan to-studio-lime"></div>
+              <div class="flex items-center gap-2 mb-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-studio-lime"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-studio-cyan"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-studio-violet"></span>
+                <span class="font-mono text-[10px] text-studio-muted ml-auto">CREATIVE_MEDIA.MD</span>
+              </div>
+              <p id="dept-message-text" class="text-[14.5px] sm:text-[15px] leading-relaxed text-studio-text/95 whitespace-pre-line break-words">
+                Hai!
+Terimakasih sudah menjadi bagian dari kenangan bahagiaku di tahun ini. Semoga kedepannya kita tidak asing dan selalu menjadi ingatan bahagia dalam perjalanan kita.
+
+Warm Regards, Asya
+              </p>
+            </div>
+
+            <!-- 2 Compact Highlights -->
+            <div class="anim-item delay-4 grid grid-cols-2 gap-2.5">
+              <div class="bg-studio-card/85 border border-studio-border rounded-2xl p-3.5">
+                <div class="text-lg mb-1">🎨</div>
+                <div class="text-xs font-bold text-studio-text">Kreativitas Tanpa Batas</div>
+                <div class="text-[11px] text-studio-muted mt-0.5 leading-snug">Ubah brief mendadak jadi karya visual berkelas.</div>
+              </div>
+              <div class="bg-studio-card/85 border border-studio-border rounded-2xl p-3.5">
+                <div class="text-lg mb-1">📸</div>
+                <div class="text-xs font-bold text-studio-text">Penjaga Memori</div>
+                <div class="text-[11px] text-studio-muted mt-0.5 leading-snug">Abadikan setiap detik berharga agenda HMJA.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="anim-item delay-5 flex items-center justify-between font-mono text-[11px] text-studio-muted shrink-0 pt-1">
+            <span>NEXT: PILIH NAMA ANGGOTA</span>
+            <span class="text-studio-lime">LANJUT →</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           SLIDE 3: DAFTAR ANGGOTA (OPSIONAL KLIK)
+           ========================================== -->
+      <section class="slide" data-slide="2">
+        <div class="slide-scroll-area custom-scroll gap-3">
+          <div class="space-y-1 shrink-0">
+            <span class="anim-item delay-1 inline-block font-mono text-[11px] font-semibold tracking-wider text-studio-lime uppercase">
+              02 // PERSONAL MESSAGES
+            </span>
+            <h2 class="anim-item delay-2 font-display text-[23px] sm:text-[26px] font-bold tracking-tight leading-tight text-studio-text">
+              Ucapan Khusus Buat Kalian ✨
+            </h2>
+            <p class="anim-item delay-2 text-xs text-studio-muted">
+              Klik namamu untuk membaca pesan personalmu
+            </p>
+          </div>
+
+          <!-- Member Grid/List inside scrollable slide area -->
+          <div id="member-list-container" data-no-tap class="anim-item delay-3 flex-1 space-y-2.5">
+            <!-- Member cards rendered dynamically by JS -->
+          </div>
+
+          <!-- Optional Note Banner -->
+          <div data-no-tap class="anim-item delay-4 shrink-0 bg-studio-card/85 border border-white/10 rounded-xl px-3.5 py-2.5 flex items-center gap-2.5 mt-auto">
+            <span class="text-sm shrink-0">💡</span>
+            <p class="text-[11px] leading-snug text-studio-muted">
+              Memilih nama bersifat <span class="text-studio-text font-semibold">opsional</span> — tekan <span class="text-studio-lime font-semibold">"Lanjut →"</span> untuk langsung ke Slide Penutup.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           SLIDE 4: KARTU UCAPAN KHUSUS ANGGOTA (ANTI-KEPOTONG)
+           ========================================== -->
+      <section class="slide" data-slide="3">
+        <!-- Fixed Top Bar: Back Button + Horizontal Quick-Switch Member Bar -->
+        <div data-no-tap class="anim-item delay-1 shrink-0 pt-2 pb-1.5 border-b border-white/[0.06]">
+          <div class="flex items-center justify-between px-5 mb-2">
+            <button id="back-to-list-btn" type="button" class="btn-press px-3 py-1.5 rounded-full bg-studio-card border border-studio-cyan/40 text-studio-cyan hover:bg-studio-cyan hover:text-studio-bg text-[11px] font-bold flex items-center gap-1 transition-colors">
+              <span>←</span>
+              <span>Daftar Nama</span>
+            </button>
+            <span class="font-mono text-[10px] text-studio-muted">GESER NAMA →</span>
+          </div>
+
+          <!-- Horizontal Scroll Bar with Safe Left/Right Padding & Touch Isolation -->
+          <div id="member-quick-bar" class="no-scrollbar flex items-center gap-2 overflow-x-auto" style="padding: 4px 20px;">
+            <!-- Horizontal pills rendered dynamically by JS -->
+          </div>
+        </div>
+
+        <!-- Scrollable Personal Card Container (Full Height Auto, No Line Clamp) -->
+        <div class="slide-scroll-area custom-scroll justify-between gap-4">
+          <div data-no-tap class="anim-item delay-2 bg-studio-card border border-studio-border rounded-3xl p-5 shadow-2xl relative h-auto flex flex-col gap-4 my-auto">
+            <!-- Subtle Accent Top Glow Line -->
+            <div class="absolute top-0 inset-x-0 h-1 rounded-t-3xl bg-gradient-to-r from-studio-lime via-studio-cyan to-studio-violet"></div>
+
+            <!-- Header: Avatar + Role Badge + Full Name (Wrap safely) -->
+            <div class="flex items-start gap-3.5 pt-1">
+              <div id="personal-avatar" class="w-14 h-14 rounded-2xl bg-studio-bg border border-white/10 flex items-center justify-center text-3xl shrink-0 shadow-inner">
+                👑
+              </div>
+              <div class="min-w-0 flex-1">
+                <span id="personal-role" class="inline-block px-2.5 py-0.5 rounded-full bg-studio-violet/15 border border-studio-violet/30 font-mono text-[10.5px] font-semibold text-studio-violet break-words">
+                  Manajer CM
+                </span>
+                <h2 id="personal-title" class="font-display text-xl sm:text-2xl font-bold text-studio-text mt-1.5 leading-snug break-words">
+                  Makasih banyak, Kak Okys!
+                </h2>
+              </div>
+            </div>
+
+            <!-- Full Personal Message Box (No max-height clamp, wraps and expands naturally) -->
+            <div class="bg-studio-bg/85 border border-white/[0.07] rounded-2xl p-4 h-auto">
+              <p id="personal-message" class="text-[14.5px] sm:text-[15px] leading-relaxed text-studio-text/95 whitespace-pre-line break-words">
+                Selamat sudah menyelesaikan 1 tahun kepengurusan HMJA! Terimakasih sudah selalu mengutamakan kepentingan CM dan memikirkan kita semua ya kak. Terimakasih atas segala arahan, bimbingan, dan bantuannya dalam banyak hal. Juga atas segala hal baik yang kakak berikan ke kita semua. semoga hal hal baik yang kakak berikan itu kembali ke kakak dalam bentuk sebaik baiknya. maaf apabila selama menjadi magang, aku belum bisa memenuhi ekspektasi kakak. sukses selalu dan selamat beristirahat!
+              </p>
+            </div>
+
+            <!-- Footer tag inside card -->
+            <div class="flex items-center justify-between gap-2 font-mono text-[10px] text-studio-muted pt-0.5">
+              <span class="break-words">FOR: <strong id="personal-tag-name" class="text-studio-lime uppercase">KAK OKYS</strong></span>
+              <span class="shrink-0">CREATIVE MEDIA HMJA</span>
+            </div>
+          </div>
+
+          <!-- Hint to proceed directly to Closing -->
+          <div class="anim-item delay-3 shrink-0 text-center font-mono text-[10.5px] text-studio-muted pt-1">
+            TEKAN <span class="text-studio-lime font-semibold">"LANJUT →"</span> UNTUK KE SLIDE PENUTUP
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           SLIDE 5: PENUTUP & INTERACTIVE CONFETTI
+           ========================================== -->
+      <section class="slide" data-slide="4">
+        <div class="slide-scroll-area custom-scroll justify-between gap-4">
+          <div class="space-y-1.5 shrink-0">
+            <span class="anim-item delay-1 inline-block font-mono text-xs font-semibold tracking-wider text-studio-lime uppercase">
+              04 // CLOSING &amp; APPRECIATION
+            </span>
+            <h2 class="anim-item delay-2 font-display text-[26px] sm:text-[32px] font-bold tracking-tight leading-[1.15] text-studio-text">
+              Bangga Pernah Berkarya Bareng Kalian! 🤍
+            </h2>
+          </div>
+
+          <!-- Closing Card & Signature -->
+          <div class="anim-item delay-3 my-auto space-y-4">
+            <div class="bg-studio-card border border-studio-border rounded-3xl p-5 space-y-4 shadow-xl relative overflow-hidden">
+              <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-studio-lime via-studio-violet to-studio-cyan"></div>
+              <p id="closing-message-text" class="text-[14.5px] leading-relaxed text-studio-text/90 whitespace-pre-line break-words">
+                Semoga setiap begadang, revisi mendadak, dan tawa di balik layar jadi kenangan terbaik dan bekal keren buat langkah kalian ke depan. Sehat sehat pdd!.
+              </p>
+
+              <!-- Sender Signature -->
+              <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-2">
+                <div class="font-mono text-xs text-studio-muted break-words">
+                  — Dari <span id="closing-sender" class="text-studio-cyan font-bold">syasyo</span>
+                </div>
+                <span class="font-mono text-[10px] text-studio-lime shrink-0">HMJA • CREATIVE MEDIA</span>
+              </div>
+            </div>
+
+            <!-- Interactive Confetti Button + Counter + Restart -->
+            <div data-no-tap class="flex flex-col items-center gap-2.5">
+              <button id="confetti-btn" type="button" class="btn-press w-full py-3.5 px-6 rounded-2xl bg-studio-lime text-studio-bg font-extrabold text-base tracking-tight shadow-[0_0_28px_rgba(212,255,0,0.28)] hover:brightness-105 transition-all flex items-center justify-center gap-2">
+                <span class="text-xl">🎉</span>
+                <span>Kasih Apresiasi!</span>
+              </button>
+
+              <div class="w-full flex items-center justify-between gap-2">
+                <div id="clap-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-studio-card border border-studio-border font-mono text-[11px] text-studio-muted transition-transform duration-200">
+                  <span>👏</span>
+                  <span><strong id="clap-count" class="text-studio-lime">1</strong> Apresiasi</span>
+                </div>
+
+                <button id="restart-slide-btn" type="button" class="btn-press inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-studio-card border border-white/15 text-studio-text hover:border-studio-lime hover:text-studio-lime font-mono text-[11px] font-semibold transition-colors">
+                  <span>↺ Ulangi dari Awal</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="anim-item delay-4 text-center font-mono text-[10px] text-studio-muted shrink-0 pt-1">
+            TERIMA KASIH CREATIVE MEDIA HMJA ✨
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Bottom Sleek Navigation Controls (flex-shrink: 0) -->
+    <footer data-no-tap class="relative z-30 px-5 pb-4 pt-2.5 border-t border-white/[0.06] bg-studio-bg/90 backdrop-blur-md flex items-center justify-between gap-3 shrink-0">
+      <button id="prev-btn" type="button" class="btn-press px-3.5 py-2.5 rounded-xl bg-studio-card border border-studio-border text-studio-text font-semibold text-xs sm:text-sm disabled:opacity-30 disabled:pointer-events-none hover:border-white/25 transition-colors">
+        ← Kembali
+      </button>
+
+      <!-- 5 Slide Indicator Dots -->
+      <div class="flex items-center gap-1.5">
+        <span class="nav-dot w-4 h-1.5 rounded-full bg-studio-lime transition-all" data-dot="0"></span>
+        <span class="nav-dot w-1.5 h-1.5 rounded-full bg-white/25 transition-all" data-dot="1"></span>
+        <span class="nav-dot w-1.5 h-1.5 rounded-full bg-white/25 transition-all" data-dot="2"></span>
+        <span class="nav-dot w-1.5 h-1.5 rounded-full bg-white/25 transition-all" data-dot="3"></span>
+        <span class="nav-dot w-1.5 h-1.5 rounded-full bg-white/25 transition-all" data-dot="4"></span>
+      </div>
+
+      <button id="next-btn" type="button" class="btn-press px-4 py-2.5 rounded-xl bg-studio-text text-studio-bg font-bold text-xs sm:text-sm hover:bg-studio-lime transition-colors">
+        Lanjut →
+      </button>
+    </footer>
+
+    <!-- ==========================================
+         BUILT-IN EDITOR MODAL ("EDIT UCAPAN")
+         ========================================== -->
+    <div id="editor-modal" data-no-tap class="hidden absolute inset-0 z-50 bg-studio-bg/98 backdrop-blur-xl flex flex-col">
+      <!-- Editor Header -->
+      <div class="px-5 py-4 border-b border-studio-border flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="font-display text-lg font-bold text-studio-text flex items-center gap-2">
+            <span>✏️</span> Edit Ucapan Universal
+          </h3>
+          <p class="text-[11px] text-studio-muted">Edit semua teks, lalu salin kode final sebelum menutup Preview</p>
+        </div>
+        <button id="close-editor-btn" type="button" class="btn-press w-8 h-8 rounded-full bg-studio-card border border-studio-border text-studio-muted hover:text-studio-text flex items-center justify-center text-sm">
+          ✕
+        </button>
+      </div>
+
+      <!-- Important Notice Banner -->
+      <div class="mx-5 mt-4 px-3.5 py-2.5 rounded-xl bg-studio-coral/15 border border-studio-coral/40 text-[11px] leading-relaxed text-studio-text shrink-0">
+        <strong class="text-studio-coral">⚠️ Penting:</strong> Editan di dalam Preview bersifat sementara. Sebelum keluar dari Preview, klik <strong class="text-studio-lime">"Salin Kode HTML Final"</strong> di bagian paling bawah agar tidak hilang.
+      </div>
+
+      <!-- Editor Scrollable Body -->
+      <div class="custom-scroll flex-1 overflow-y-auto p-5 space-y-6">
+        
+        <!-- Section 1: Edit Info Umum -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-studio-cyan">
+              1. Edit Info Umum
+            </span>
+            <button id="reset-default-btn" type="button" class="text-[11px] font-mono text-studio-coral hover:underline">
+              Reset Default
+            </button>
+          </div>
+
+          <div class="bg-studio-card border border-studio-border rounded-2xl p-4 space-y-3">
+            <div>
+              <label class="block text-xs font-semibold text-studio-muted mb-1">Judul Utama (Slide 1)</label>
+              <input id="edit-title" type="text" class="w-full bg-studio-bg border border-studio-border focus:border-studio-lime rounded-xl px-3 py-2 text-xs text-studio-text focus:outline-none" placeholder="Terima Kasih, Creative Media! ✨">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-studio-muted mb-1">Nama Kabinet / Periode (Slide 1)</label>
+              <input id="edit-subtitle" type="text" class="w-full bg-studio-bg border border-studio-border focus:border-studio-lime rounded-xl px-3 py-2 text-xs text-studio-text focus:outline-none" placeholder="Contoh: Kabinet Harmoni Karya • Periode 2025/2026">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-studio-muted mb-1">Pesan Apresiasi Departemen (Slide 2)</label>
+              <textarea id="edit-dept-message" rows="4" class="w-full bg-studio-bg border border-studio-border focus:border-studio-lime rounded-xl px-3 py-2 text-xs leading-relaxed text-studio-text focus:outline-none resize-none" placeholder="Tulis pesan apresiasi untuk seluruh departemen..."></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-studio-muted mb-1">Pesan Penutup (Slide 5)</label>
+              <textarea id="edit-closing-message" rows="3" class="w-full bg-studio-bg border border-studio-border focus:border-studio-lime rounded-xl px-3 py-2 text-xs leading-relaxed text-studio-text focus:outline-none resize-none" placeholder="Tulis pesan penutup..."></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-studio-muted mb-1">Nama Pengirim (Slide 5)</label>
+              <input id="edit-sender" type="text" class="w-full bg-studio-bg border border-studio-border focus:border-studio-lime rounded-xl px-3 py-2 text-xs text-studio-text focus:outline-none" placeholder="Contoh: Rekan HMJA">
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 2: Kelola Anggota & Ucapan Masing-Masing -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-studio-lime">
+              2. Anggota &amp; Ucapan Khusus (<span id="editor-member-count">6</span>)
+            </span>
+            <button id="add-member-btn" type="button" class="btn-press px-3 py-1 rounded-lg bg-studio-lime/15 border border-studio-lime/40 text-studio-lime text-xs font-bold hover:bg-studio-lime hover:text-studio-bg transition-colors">
+              + Tambah Anggota
+            </button>
+          </div>
+
+          <div id="editor-members-list" class="space-y-3">
+            <!-- Dynamic member edit cards injected here -->
+          </div>
+        </div>
+
+        <!-- Section 3: Export Versi Publik Final -->
+        <div class="space-y-2.5 pb-2">
+          <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-studio-violet block">
+            3. Export Versi Publik Final
+          </span>
+          <div class="bg-studio-card border border-studio-violet/30 rounded-2xl p-4 space-y-2.5">
+            <p class="text-[11.5px] leading-relaxed text-studio-muted">
+              Menghasilkan file <code class="text-studio-lime font-mono">.html</code> universal baru yang sudah menyimpan seluruh ucapanmu secara permanen dan otomatis mengunci tombol <strong class="text-studio-text">Edit Ucapan</strong> (<code class="text-studio-cyan font-mono">IS_EXPORTED_PUBLIC = true</code>).
+            </p>
+            <div class="grid grid-cols-1 gap-2 pt-1">
+              <button id="download-final-btn" type="button" class="btn-press w-full py-2.5 px-4 rounded-xl bg-studio-violet text-studio-bg font-extrabold text-xs hover:brightness-110 transition-all flex items-center justify-center gap-1.5 shadow-md">
+                <span>💾</span>
+                <span>Download File Final (.html)</span>
+              </button>
+              <button id="copy-final-code-btn" type="button" class="btn-press w-full py-2.5 px-4 rounded-xl bg-studio-bg border border-studio-cyan/40 text-studio-cyan hover:bg-studio-cyan hover:text-studio-bg font-bold text-xs transition-colors flex items-center justify-center gap-1.5">
+                <span>📋</span>
+                <span>Salin Kode HTML Final</span>
+              </button>
+            </div>
+            <!-- Manual Copy Fallback Box -->
+            <div id="final-code-output-box" class="hidden space-y-1.5 pt-2 border-t border-white/10">
+              <label class="block font-mono text-[10px] text-studio-lime">
+                KODE FINAL SIAP UPLOAD (Tempel ke tab Code di kanan atau simpan sebagai .html):
+              </label>
+              <textarea id="final-code-textarea" readonly rows="4" class="w-full bg-studio-bg border border-studio-lime/40 rounded-xl p-2.5 font-mono text-[10px] text-studio-text focus:outline-none select-all"></textarea>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Editor Sticky Footer Save -->
+      <div class="p-4 border-t border-studio-border bg-studio-card/95 shrink-0">
+        <button id="save-editor-btn" type="button" class="btn-press w-full py-3 px-4 rounded-xl bg-studio-lime text-studio-bg font-extrabold text-xs sm:text-sm shadow-lg hover:brightness-105 transition-all">
+          ✓ Simpan &amp; Lihat Pratinjau
+        </button>
+      </div>
+    </div>
+
+    <!-- Toast Notification (Replaces alert) -->
+    <div id="toast" class="pointer-events-none fixed sm:absolute bottom-20 left-1/2 -translate-x-1/2 z-[60] px-4 py-2 rounded-full bg-studio-lime text-studio-bg font-mono text-xs font-bold shadow-2xl opacity-0 translate-y-2 transition-all duration-300 whitespace-nowrap">
+      Tersimpan! ✨
+    </div>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI PUBLIKASI UNIVERSAL
+    // Bernilai true agar tombol edit tersembunyi untuk penerima link,
+    // namun tetap dapat dibuka pembuat dengan menambahkan ?edit=1 di URL.
+    // =========================================================================
+    const IS_EXPORTED_PUBLIC = true;
+
+    // =========================================================================
+    // DATA UCAPAN CREATIVE MEDIA HMJA (EMBEDDED DATA)
+    // =========================================================================
+    /*EMBEDDED_DATA_START*/
+    const EMBEDDED_DATA = {
+      title: "Terima Kasih, Creative Media! ✨",
+      subtitle: "Creative media - HMJA 2026",
+      deptMessage: "Hai!\nTerimakasih sudah menjadi bagian dari kenangan bahagiaku di tahun ini. Semoga kedepannya kita tidak asing dan selalu menjadi ingatan bahagia dalam perjalanan kita.\n\nWarm Regards, Asya",
+      closingMessage: "Semoga setiap begadang, revisi mendadak, dan tawa di balik layar jadi kenangan terbaik dan bekal keren buat langkah kalian ke depan. Sehat sehat pdd!.",
+      sender: "syasyo",
+      members: [
+        {
+          name: "Kak Okys",
+          role: "Manajer CM",
+          emoji: "👑",
+          message: "Selamat sudah menyelesaikan 1 tahun kepengurusan HMJA! Terimakasih sudah selalu mengutamakan kepentingan CM dan memikirkan kita semua ya kak. Terimakasih atas segala arahan, bimbingan, dan bantuannya dalam banyak hal. Juga atas segala hal baik yang kakak berikan ke kita semua. semoga hal hal baik yang kakak berikan itu kembali ke kakak dalam bentuk sebaik baiknya. maaf apabila selama menjadi magang, aku belum bisa memenuhi ekspektasi kakak. sukses selalu dan selamat beristirahat!"
+        },
+        {
+          name: "Kak Farah",
+          role: "Staff CM",
+          emoji: "☀️",
+          message: "halo kak! Selamat sudah menyelesaikan 1 tahun kepengurusan hmja ya! Makasih udah selalu mencairkan suasana dan ngga marah sama jokes² ku. Makasih juga udah selalu mengarahkan dan membantu aku dalam banyak hal, terus juga selalu support untuk menjadi orang yg berani dan pede. Makasih udah selalu menyalurkan energi positif buat semua nya. jangan lupa banyak istirahat dan makan yang enak. Semangat manajer CM 2027 !"
+        },
+        {
+          name: "Kak Ernes",
+          role: "Staff CM",
+          emoji: "🛵",
+          message: "Halo kak! Makasih banyak ya kak selama ini udah selalu baik ke aku dan teman\" magang. makasih udah mau anter aku sampai kos dan jadi orang yang asik banget. makasih juga udah selalu bantuin kalau ada kesusahan. maaf ya kak kalo kadang jokesku berlebihan atau menyinggung. Sehat selalu, sukses selalu yahh. Btw udah saatnya spill ga sih?"
+        },
+        {
+          name: "Kak Iky",
+          role: "Staff CM",
+          emoji: "🎨",
+          message: "Halo kak! Makasih banyak banyak banyakkkk karena sudah membantu, sabar, dan mengarahkan aku terutama di crafest kemarin. aku mungkin gak akan bisa stop ovt kalau bukan karena kak iky. makasih ya kak udah jadi sc terkeren. makasih juga helm yg udah dipinjemin waktu kita ke surakartea. maaf 10 pacarnya yh. sehat terus kak iky jago figma!"
+        },
+        {
+          name: "Kak Aini",
+          role: "Staff CM",
+          emoji: "💖",
+          message: "Hi kakak imuttttt! Makasih banyak yaa udah selalu excited tiap ketemu aku. Makasih udah mau kpopan sama akuu dan selalu bawa vibes senenngnya terus, dan kehadirannya di crafest. aku bener bener berterimakasih ke kakak. Semoga kak Aini sehat selalu, lancar kuliahnya, lancar eventnya dan semuanya. Iloyo<3"
+        },
+        {
+          name: "Kak Nimas",
+          role: "Staff CM",
+          emoji: "🎖️",
+          message: "Halo kakak Wapres BEM! Selamat sudah menamatkan 1 periode kepengurusan HMJA dan atas terpilihnya kakak sebagai Wapres BEM. No more word could i say except so proud of u kakakk! Jangan lupa makan dan istirahat yang cukup ya kak nim! Makasih sudah jadi orang keren dan selalu bantuin aku dalam berbagai hal. terus menjadi orang keren supaya bisa aku pamerkan yahh :p"
+        },
+        {
+          name: "Kak Alen",
+          role: "Staff CM",
+          emoji: "✨",
+          message: "Hai kakak mentor! Makasih banyak ya kak buat bantuan, saran, dan arahannya terutama selama pembuatan grand design kemarin. Tanpa kakak apalah aku. Terimakasih banyak ya kak sudah mau selalu happy dan excited tiap ketemu aku. maaf ya kak kalau aku menyakiti atau menyinggung kakak secara sengaja maupun tidak. Selamat ya sudah menamatkan 1 periode kepengurusan HMJA. semoga selalu lancar dalam kuliah dan lain lainnya. sehat teruss dan semangatt!"
+        },
+        {
+          name: "Mitchel",
+          role: "Magang CM",
+          emoji: "🤍",
+          message: "Hi arek bantul! Makasih banyak ya mitcel. aku bener bener gatau harus ngomong apa selain makasih. makasih udah selalu percaya dan mau membantu akuu selama ini. makasih juga udah selalu berpikiran positif dan menenangkan aku kalau aku panik sendiri. maaf kalau selama ini aku sering tiba tiba emosian, burnout dan bikin kamu sebel juga. makasih udah selalu backup aku dan mengisi kekuranganku. youre the best cel. Lanjut kah kita?"
+        },
+        {
+          name: "Kayla",
+          role: "Magang CM",
+          emoji: "⚡",
+          message: "Hai Kay, Makasih banyak banyak banyak ya untuk semuanya. makasih kamu gapernah marah ke aku walau tiba tiba aku kasih kerjaan editan atau apa. makasih sudah mau jadi partner sarkas dan percaya sama aku. maaf ya kalau selama ini ada kata atau perbuatanku yg nyakitin kamu. maaf juga kalo pas aku boncengin km rada ugal ugalan. sehat selalu. yuk lanjut?"
+        },
+        {
+          name: "Rafif",
+          role: "Magang CM",
+          emoji: "🏍️",
+          message: "P. Mks y. mf klo g bonding. u aj yg gaikut pas ak ikut. sehat sehat jambi. naik motor yg bener dong (?) masa dikit dikit ada aja masalah motorny(?) semoga sukses selalu. mks y udh merekomendasikan geprek fortuner. semoga lancar sama agen n. lanjut po ra?"
+        }
+      ]
+    };
+    /*EMBEDDED_DATA_END*/
+
+    const DEFAULT_FALLBACK = JSON.parse(JSON.stringify(EMBEDDED_DATA));
+    const STORAGE_KEY = 'hmja_cremed_universal_2026_syasyo';
+    const WINDOW_NAME_PREFIX = 'HMJA_CREMED_DRAFT:';
+
+    let appState = JSON.parse(JSON.stringify(EMBEDDED_DATA));
+    let currentSlide = 0;
+    let selectedMemberIndex = 0;
+
+    function escapeHTML(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[m]);
+    }
+
+    // =========================================================================
+    // INISIALISASI STATE & VISIBILITAS TOMBOL EDIT
+    // =========================================================================
+    function initApp() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const isEditQuery = urlParams.get('edit') === '1';
+
+      // Tampilkan tombol edit jika IS_EXPORTED_PUBLIC === false ATAU URL memiliki ?edit=1
+      const editWrapper = document.getElementById('edit-trigger-wrapper');
+      if (!IS_EXPORTED_PUBLIC || isEditQuery) {
+        editWrapper.classList.remove('hidden');
+      } else {
+        editWrapper.classList.add('hidden');
+      }
+
+      // Muat data dari localStorage / window.name hanya saat mode draft (IS_EXPORTED_PUBLIC === false)
+      if (!IS_EXPORTED_PUBLIC) {
+        let savedRaw = null;
+        try {
+          savedRaw = localStorage.getItem(STORAGE_KEY);
+        } catch (e) {}
+
+        if (!savedRaw && typeof window.name === 'string' && window.name.startsWith(WINDOW_NAME_PREFIX)) {
+          savedRaw = window.name.slice(WINDOW_NAME_PREFIX.length);
+        }
+
+        if (savedRaw) {
+          try {
+            const parsed = JSON.parse(savedRaw);
+            if (parsed && Array.isArray(parsed.members) && parsed.members.length > 0) {
+              appState = { ...DEFAULT_FALLBACK, ...parsed };
+            }
+          } catch (e) {}
+        }
+      }
+
+      renderAllContent();
+      goToSlide(0);
+    }
+
+    // =========================================================================
+    // RENDER KONTEN KE SELURUH SLIDE
+    // =========================================================================
+    function renderAllContent() {
+      document.getElementById('cover-title').textContent = appState.title || DEFAULT_FALLBACK.title;
+      document.getElementById('cover-subtitle').textContent = appState.subtitle || DEFAULT_FALLBACK.subtitle;
+      document.getElementById('dept-message-text').textContent = appState.deptMessage || DEFAULT_FALLBACK.deptMessage;
+      document.getElementById('closing-message-text').textContent = appState.closingMessage || DEFAULT_FALLBACK.closingMessage;
+      document.getElementById('closing-sender').textContent = appState.sender || DEFAULT_FALLBACK.sender;
+
+      if (selectedMemberIndex >= appState.members.length) {
+        selectedMemberIndex = Math.max(0, appState.members.length - 1);
+      }
+
+      // Render Slide 3: Daftar Anggota
+      const listContainer = document.getElementById('member-list-container');
+      listContainer.innerHTML = '';
+
+      appState.members.forEach((member, idx) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'btn-press w-full text-left bg-studio-card hover:bg-studio-cardHover border border-studio-border hover:border-studio-lime/50 rounded-2xl p-3.5 flex items-center justify-between gap-3 transition-all group';
+        
+        card.innerHTML = `
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-11 h-11 rounded-xl bg-studio-bg border border-white/10 flex items-center justify-center text-2xl shrink-0 group-hover:scale-105 transition-transform">
+              ${escapeHTML(member.emoji || '✨')}
+            </div>
+            <div class="min-w-0">
+              <div class="font-bold text-sm sm:text-[15px] text-studio-text truncate group-hover:text-studio-lime transition-colors">
+                ${escapeHTML(member.name)}
+              </div>
+              <div class="text-[11.5px] text-studio-muted truncate">
+                ${escapeHTML(member.role)}
+              </div>
+            </div>
+          </div>
+          <span class="shrink-0 px-2.5 py-1 rounded-lg bg-studio-bg border border-white/10 group-hover:border-studio-lime/50 group-hover:text-studio-lime font-mono text-[10.5px] font-semibold text-studio-cyan transition-colors">
+            Baca →
+          </span>
+        `;
+
+        card.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectedMemberIndex = idx;
+          renderPersonalSlide();
+          goToSlide(3); // Langsung lompat ke Slide 4 (Kartu Ucapan Khusus Anggota)
+        });
+
+        listContainer.appendChild(card);
+      });
+
+      renderPersonalSlide();
+    }
+
+    function renderPersonalSlide() {
+      const member = appState.members[selectedMemberIndex] || appState.members[0];
+      if (!member) return;
+
+      // Render Horizontal Quick-Switch Bar di atas Slide 4
+      const quickBar = document.getElementById('member-quick-bar');
+      quickBar.innerHTML = '';
+
+      appState.members.forEach((m, idx) => {
+        const active = idx === selectedMemberIndex;
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.className = `btn-press shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 transition-all ${
+          active 
+            ? 'bg-studio-lime text-studio-bg font-bold shadow-md' 
+            : 'bg-studio-card border border-studio-border text-studio-muted hover:text-studio-text'
+        }`;
+        pill.innerHTML = `<span>${escapeHTML(m.emoji || '✨')}</span><span>${escapeHTML(m.name)}</span>`;
+        pill.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectedMemberIndex = idx;
+          renderPersonalSlide();
+        });
+        quickBar.appendChild(pill);
+      });
+
+      setTimeout(() => {
+        const activePill = quickBar.children[selectedMemberIndex];
+        if (activePill) {
+          activePill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+      }, 40);
+
+      // Update Detail Kartu Ucapan Personal
+      document.getElementById('personal-avatar').textContent = member.emoji || '✨';
+      document.getElementById('personal-role').textContent = member.role || 'Creative Media';
+      document.getElementById('personal-title').textContent = `Makasih banyak, ${member.name}!`;
+      document.getElementById('personal-message').textContent = member.message || '';
+      document.getElementById('personal-tag-name').textContent = member.name.toUpperCase();
+    }
+
+    // =========================================================================
+    // NAVIGASI SLIDE (ALUR UNIVERSAL: SLIDE 3 -> SLIDE 5 JIKA KLIK "LANJUT")
+    // =========================================================================
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const segments = Array.from(document.querySelectorAll('.progress-segment'));
+    const dots = Array.from(document.querySelectorAll('.nav-dot'));
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const counterLabel = document.getElementById('slide-counter-label');
+    const glow1 = document.getElementById('glow-1');
+    const glow2 = document.getElementById('glow-2');
+    const storyContainer = document.getElementById('story-container');
+    const editorModal = document.getElementById('editor-modal');
+
+    const slideMeta = [
+      { label: '01 / 05 • COVER', g1: '#D4FF00', g2: '#A78BFA' },
+      { label: '02 / 05 • DEPARTEMEN', g1: '#38BDF8', g2: '#D4FF00' },
+      { label: '03 / 05 • DAFTAR ANGGOTA', g1: '#D4FF00', g2: '#38BDF8' },
+      { label: '04 / 05 • UCAPAN KHUSUS', g1: '#A78BFA', g2: '#D4FF00' },
+      { label: '05 / 05 • PENUTUP', g1: '#D4FF00', g2: '#FF6B4A' }
+    ];
+
+    let hasAutoCelebrated = false;
+
+    function goToSlide(index) {
+      currentSlide = Math.max(0, Math.min(index, slides.length - 1));
+
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === currentSlide);
+        if (i === currentSlide) {
+          const scrollArea = slide.querySelector('.slide-scroll-area');
+          if (scrollArea) scrollArea.scrollTop = 0;
+        }
+      });
+
+      segments.forEach((seg, i) => {
+        seg.classList.remove('completed', 'active');
+        if (i < currentSlide) seg.classList.add('completed');
+        if (i === currentSlide) seg.classList.add('active');
+      });
+
+      dots.forEach((dot, i) => {
+        if (i === currentSlide) {
+          dot.classList.remove('w-1.5', 'bg-white/25');
+          dot.classList.add('w-4', 'bg-studio-lime');
+        } else {
+          dot.classList.remove('w-4', 'bg-studio-lime');
+          dot.classList.add('w-1.5', 'bg-white/25');
+        }
+      });
+
+      prevBtn.disabled = currentSlide === 0;
+      if (currentSlide === slides.length - 1) {
+        nextBtn.textContent = 'Ulangi ↺';
+        nextBtn.className = 'btn-press px-4 py-2.5 rounded-xl bg-studio-card border border-studio-border text-studio-text font-bold text-xs sm:text-sm hover:border-studio-lime transition-colors';
+      } else {
+        nextBtn.textContent = 'Lanjut →';
+        nextBtn.className = 'btn-press px-4 py-2.5 rounded-xl bg-studio-text text-studio-bg font-bold text-xs sm:text-sm hover:bg-studio-lime transition-colors';
+      }
+
+      const meta = slideMeta[currentSlide];
+      counterLabel.textContent = meta.label;
+      glow1.style.backgroundColor = meta.g1;
+      glow2.style.backgroundColor = meta.g2;
+
+      if (currentSlide === 3) {
+        renderPersonalSlide();
+      }
+
+      if (currentSlide === slides.length - 1 && !hasAutoCelebrated) {
+        hasAutoCelebrated = true;
+        setTimeout(() => launchConfetti(45), 350);
+      }
+    }
+
+    function nextSlide() {
+      // Pada Slide 3 (Daftar Anggota), "Lanjut →" langsung melompat ke Slide 5 (Penutup)
+      // tanpa memaksa membuka Slide 4.
+      if (currentSlide === 2) {
+        goToSlide(4);
+      } else if (currentSlide < slides.length - 1) {
+        goToSlide(currentSlide + 1);
+      } else {
+        goToSlide(0);
+      }
+    }
+
+    function prevSlide() {
+      // Jika sedang di Slide 5 (Penutup), "← Kembali" kembali ke Slide 3 (Daftar Anggota)
+      if (currentSlide === 4) {
+        goToSlide(2);
+      } else if (currentSlide > 0) {
+        goToSlide(currentSlide - 1);
+      }
+    }
+
+    nextBtn.addEventListener('click', nextSlide);
+    prevBtn.addEventListener('click', prevSlide);
+    segments.forEach((seg, idx) => {
+      seg.addEventListener('click', () => goToSlide(idx));
+    });
+
+    // Tombol "← Daftar Nama" di Slide 4 kembali ke Slide 3
+    document.getElementById('back-to-list-btn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      goToSlide(2);
+    });
+
+    // Tombol "↺ Ulangi dari Awal" di Slide 5 kembali ke Slide 1
+    document.getElementById('restart-slide-btn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      goToSlide(0);
+    });
+
+    // Tap Kiri / Kanan Layar yang Aman
+    const slidesViewport = document.getElementById('slides-viewport');
+    let pointerDownX = 0;
+    let pointerDownY = 0;
+
+    slidesViewport.addEventListener('pointerdown', (e) => {
+      pointerDownX = e.clientX;
+      pointerDownY = e.clientY;
+    });
+
+    slidesViewport.addEventListener('pointerup', (e) => {
+      if (!editorModal.classList.contains('hidden')) return;
+      if (e.target.closest('button, a, input, textarea, [data-no-tap]')) return;
+
+      const moveX = Math.abs(e.clientX - pointerDownX);
+      const moveY = Math.abs(e.clientY - pointerDownY);
+      if (moveX > 12 || moveY > 12) return;
+
+      const rect = storyContainer.getBoundingClientRect();
+      const relX = e.clientX - rect.left;
+      if (relX < rect.width * 0.35) {
+        prevSlide();
+      } else {
+        nextSlide();
+      }
+    });
+
+    // Touch Swipe Kiri / Kanan & Isolasi Horizontal Quick Bar
+    const memberQuickBar = document.getElementById('member-quick-bar');
+    ['touchstart', 'touchmove', 'touchend'].forEach((evtName) => {
+      memberQuickBar.addEventListener(evtName, (e) => {
+        e.stopPropagation();
+      }, { passive: true });
+    });
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    storyContainer.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    storyContainer.addEventListener('touchend', (e) => {
+      if (!editorModal.classList.contains('hidden')) return;
+      if (e.target.closest('#member-quick-bar')) return;
+
+      const touchEndX = e.changedTouches[0].screenX;
+      const touchEndY = e.changedTouches[0].screenY;
+      const diffX = touchStartX - touchEndX;
+      const diffY = touchStartY - touchEndY;
+
+      if (Math.abs(diffX) > 48 && Math.abs(diffX) > Math.abs(diffY) * 1.25) {
+        if (diffX > 0) nextSlide();
+        else prevSlide();
+      }
+    }, { passive: true });
+
+    // Keyboard Arrow Support
+    document.addEventListener('keydown', (e) => {
+      if (!editorModal.classList.contains('hidden')) return;
+      if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+      if (e.key === 'ArrowRight') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+    });
+
+    // =========================================================================
+    // TOAST & CLIPBOARD HELPER
+    // =========================================================================
+    const toast = document.getElementById('toast');
+    let toastTimer;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('Gagal menyalin otomatis.');
+      }
+      document.body.removeChild(temp);
+    }
+
+    // =========================================================================
+    // EDITOR MANDIRI & EXPORT VERSI PUBLIK FINAL
+    // =========================================================================
+    let draftState = null;
+
+    function openEditor() {
+      draftState = JSON.parse(JSON.stringify(appState));
+      document.getElementById('edit-title').value = draftState.title || '';
+      document.getElementById('edit-subtitle').value = draftState.subtitle || '';
+      document.getElementById('edit-dept-message').value = draftState.deptMessage || '';
+      document.getElementById('edit-closing-message').value = draftState.closingMessage || '';
+      document.getElementById('edit-sender').value = draftState.sender || '';
+      renderEditorMembers();
+      editorModal.classList.remove('hidden');
+    }
+
+    function closeEditor() {
+      editorModal.classList.add('hidden');
+    }
+
+    function renderEditorMembers() {
+      const container = document.getElementById('editor-members-list');
+      document.getElementById('editor-member-count').textContent = draftState.members.length;
+      container.innerHTML = '';
+
+      draftState.members.forEach((member, idx) => {
+        const item = document.createElement('div');
+        item.className = 'bg-studio-card border border-studio-border rounded-2xl p-3.5 space-y-2.5';
+        item.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-[11px] font-bold text-studio-lime">Anggota #${idx + 1}</span>
+            <div class="flex items-center gap-1">
+              <button type="button" data-action="up" data-idx="${idx}" class="px-2 py-1 rounded bg-studio-bg border border-white/10 text-[11px] text-studio-muted hover:text-studio-text disabled:opacity-30" ${idx === 0 ? 'disabled' : ''} title="Geser naik">↑</button>
+              <button type="button" data-action="down" data-idx="${idx}" class="px-2 py-1 rounded bg-studio-bg border border-white/10 text-[11px] text-studio-muted hover:text-studio-text disabled:opacity-30" ${idx === draftState.members.length - 1 ? 'disabled' : ''} title="Geser turun">↓</button>
+              <button type="button" data-action="delete" data-idx="${idx}" class="px-2 py-1 rounded bg-studio-coral/15 border border-studio-coral/30 text-[11px] text-studio-coral hover:bg-studio-coral hover:text-white transition-colors" title="Hapus anggota">Hapus</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-[56px_1fr] gap-2">
+            <div>
+              <label class="block text-[10px] text-studio-muted mb-1">Emoji</label>
+              <input type="text" data-field="emoji" data-idx="${idx}" maxlength="4" value="${escapeHTML(member.emoji)}" class="w-full text-center bg-studio-bg border border-studio-border focus:border-studio-lime rounded-xl px-2 py-1.5 text-base text-studio-text focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-[10px] text-studio-muted mb-1">Nama Panggilan</label>
+              <input type="text" data-field="name" data-idx="${idx}" value="${escapeHTML(member.name)}" placeholder="Nama anggota" class="w-full bg-studio-bg border border-studio-border focus:border-studio-lime rounded-xl px-3 py-1.5 text-xs font-semibold text-studio-text focus:outline-none">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[10px] text-studio-muted mb-1">Divisi / Jabatan</label>
+            <input type="text" data-field="role" data-idx="${idx}" value="${escapeHTML(member.role)}" placeholder="Contoh: Divisi Desain Grafis" class="w-full bg-studio-bg border border-studio-border focus:border-studio-lime rounded-xl px-3 py-1.5 text-xs text-studio-text focus:outline-none">
+          </div>
+
+          <div>
+            <label class="block text-[10px] text-studio-muted mb-1">Isi Ucapan Khusus</label>
+            <textarea rows="3" data-field="message" data-idx="${idx}" placeholder="Tulis pesan apresiasi personal di sini..." class="w-full bg-studio-bg border border-studio-border focus:border-studio-lime rounded-xl px-3 py-2 text-xs leading-relaxed text-studio-text focus:outline-none resize-none">${escapeHTML(member.message)}</textarea>
+          </div>
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    document.getElementById('editor-members-list').addEventListener('input', (e) => {
+      const idx = Number(e.target.dataset.idx);
+      const field = e.target.dataset.field;
+      if (!Number.isNaN(idx) && field && draftState.members[idx]) {
+        draftState.members[idx][field] = e.target.value;
+      }
+    });
+
+    document.getElementById('editor-members-list').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+      const idx = Number(btn.dataset.idx);
+      const action = btn.dataset.action;
+
+      if (action === 'up' && idx > 0) {
+        [draftState.members[idx - 1], draftState.members[idx]] = [draftState.members[idx], draftState.members[idx - 1]];
+        renderEditorMembers();
+      } else if (action === 'down' && idx < draftState.members.length - 1) {
+        [draftState.members[idx + 1], draftState.members[idx]] = [draftState.members[idx], draftState.members[idx + 1]];
+        renderEditorMembers();
+      } else if (action === 'delete') {
+        if (draftState.members.length <= 1) {
+          showToast('Minimal harus ada 1 anggota ya!');
+          return;
+        }
+        draftState.members.splice(idx, 1);
+        renderEditorMembers();
+      }
+    });
+
+    document.getElementById('add-member-btn').addEventListener('click', () => {
+      draftState.members.push({
+        name: "Anggota Baru",
+        role: "Creative Media",
+        emoji: "✨",
+        message: "Terima kasih banyak atas kerja keras, ide kreatif, dan dedikasinya selama di Creative Media HMJA!"
+      });
+      renderEditorMembers();
+      const scrollArea = editorModal.querySelector('.overflow-y-auto');
+      setTimeout(() => { scrollArea.scrollTop = scrollArea.scrollHeight; }, 50);
+    });
+
+    document.getElementById('reset-default-btn').addEventListener('click', () => {
+      draftState = JSON.parse(JSON.stringify(DEFAULT_FALLBACK));
+      document.getElementById('edit-title').value = draftState.title;
+      document.getElementById('edit-subtitle').value = draftState.subtitle;
+      document.getElementById('edit-dept-message').value = draftState.deptMessage;
+      document.getElementById('edit-closing-message').value = draftState.closingMessage;
+      document.getElementById('edit-sender').value = draftState.sender;
+      renderEditorMembers();
+      showToast('Data dikembalikan ke bawaan ↺');
+    });
+
+    function commitDraftChanges() {
+      draftState.title = document.getElementById('edit-title').value.trim() || DEFAULT_FALLBACK.title;
+      draftState.subtitle = document.getElementById('edit-subtitle').value.trim() || DEFAULT_FALLBACK.subtitle;
+      draftState.deptMessage = document.getElementById('edit-dept-message').value.trim() || DEFAULT_FALLBACK.deptMessage;
+      draftState.closingMessage = document.getElementById('edit-closing-message').value.trim() || DEFAULT_FALLBACK.closingMessage;
+      draftState.sender = document.getElementById('edit-sender').value.trim() || DEFAULT_FALLBACK.sender;
+
+      draftState.members = draftState.members.map((m, i) => ({
+        name: (m.name || '').trim() || `Anggota ${i + 1}`,
+        role: (m.role || '').trim() || 'Creative Media',
+        emoji: (m.emoji || '').trim() || '✨',
+        message: (m.message || '').trim() || 'Terima kasih banyak atas kontribusinya!'
+      }));
+
+      appState = JSON.parse(JSON.stringify(draftState));
+
+      const serializedState = JSON.stringify(appState);
+      try {
+        localStorage.setItem(STORAGE_KEY, serializedState);
+      } catch (e) {}
+      try {
+        window.name = WINDOW_NAME_PREFIX + serializedState;
+      } catch (e) {}
+
+      renderAllContent();
+    }
+
+    function generateFinalPublicHTML() {
+      commitDraftChanges();
+
+      // Ambil struktur dokumen utuh dan bersihkan modal terbuka sebelum serialisasi
+      const clonedDoc = document.documentElement.cloneNode(true);
+      const clonedModal = clonedDoc.querySelector('#editor-modal');
+      if (clonedModal) clonedModal.classList.add('hidden');
+      const clonedEditWrapper = clonedDoc.querySelector('#edit-trigger-wrapper');
+      if (clonedEditWrapper) clonedEditWrapper.classList.add('hidden');
+      const clonedCodeBox = clonedDoc.querySelector('#final-code-output-box');
+      if (clonedCodeBox) clonedCodeBox.classList.add('hidden');
+      const clonedTextarea = clonedDoc.querySelector('#final-code-textarea');
+      if (clonedTextarea) {
+        clonedTextarea.value = '';
+        clonedTextarea.textContent = '';
+      }
+
+      let htmlSource = '<!DOCTYPE html>\n' + clonedDoc.outerHTML;
+
+      // 1. Ubah flag IS_EXPORTED_PUBLIC menjadi true secara permanen
+      htmlSource = htmlSource.replace(
+        /const IS_EXPORTED_PUBLIC\s*=\s*false\s*;/,
+        'const IS_EXPORTED_PUBLIC = true;'
+      );
+
+      // 2. Tanamkan seluruh data hasil editan secara permanen di dalam EMBEDDED_DATA
+      const serializedData = JSON.stringify(appState, null, 6);
+      htmlSource = htmlSource.replace(
+        /\/\*EMBEDDED_DATA_START\*\/[\s\S]*?\/\*EMBEDDED_DATA_END\*\//,
+        `/*EMBEDDED_DATA_START*/\n    const EMBEDDED_DATA = ${serializedData};\n    /*EMBEDDED_DATA_END*/`
+      );
+
+      return htmlSource;
+    }
+
+    document.getElementById('save-editor-btn').addEventListener('click', () => {
+      commitDraftChanges();
+      closeEditor();
+      showToast('Perubahan disimpan ke pratinjau! ✓');
+    });
+
+    document.getElementById('download-final-btn').addEventListener('click', () => {
+      const finalHTML = generateFinalPublicHTML();
+      const blob = new Blob([finalHTML], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'ucapan-creative-media-hmja-final.html';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('File Final (.html) berhasil diunduh! 💾');
+    });
+
+    document.getElementById('copy-final-code-btn').addEventListener('click', () => {
+      const finalHTML = generateFinalPublicHTML();
+      const outputBox = document.getElementById('final-code-output-box');
+      const outputTextarea = document.getElementById('final-code-textarea');
+      outputTextarea.value = finalHTML;
+      outputBox.classList.remove('hidden');
+      outputTextarea.focus();
+      outputTextarea.select();
+      copyTextToClipboard(finalHTML, 'Kode HTML Final tersalin! Tempel ke tab Code / file .html 📋');
+    });
+
+    document.getElementById('open-editor-btn').addEventListener('click', openEditor);
+    document.getElementById('close-editor-btn').addEventListener('click', closeEditor);
+
+    // =========================================================================
+    // INTERACTIVE CONFETTI & APPRECIATION COUNTER (SLIDE 5)
+    // =========================================================================
+    const confettiBtn = document.getElementById('confetti-btn');
+    const clapCountEl = document.getElementById('clap-count');
+    const clapBadge = document.getElementById('clap-badge');
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+
+    let clapCount = 1;
+    let particles = [];
+    let animId = null;
+
+    function resizeCanvas() {
+      canvas.width = storyContainer.clientWidth;
+      canvas.height = storyContainer.clientHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    const confettiColors = ['#D4FF00', '#A78BFA', '#38BDF8', '#F6F4EF', '#FF6B4A'];
+
+    function launchConfetti(count = 75) {
+      resizeCanvas();
+      const originX = canvas.width / 2;
+      const originY = canvas.height * 0.65;
+
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.random() * Math.PI) + Math.PI;
+        const spread = (Math.random() - 0.5) * 1.4;
+        const speed = 6 + Math.random() * 11;
+        particles.push({
+          x: originX + (Math.random() - 0.5) * 80,
+          y: originY,
+          vx: Math.cos(angle + spread) * speed * 0.85,
+          vy: Math.sin(angle) * speed - (Math.random() * 4),
+          size: 6 + Math.random() * 6,
+          color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
+          rotation: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 14,
+          shape: Math.random() > 0.4 ? 'rect' : 'circle',
+          gravity: 0.28 + Math.random() * 0.1,
+          drag: 0.985,
+          alpha: 1
+        });
+      }
+
+      if (!animId) animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      particles.forEach((p) => {
+        p.vx *= p.drag;
+        p.vy += p.gravity;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rotation += p.vRot;
+        if (p.y > canvas.height * 0.82) p.alpha -= 0.025;
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rotation * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+
+        if (p.shape === 'rect') {
+          ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size * 0.55);
+        } else {
+          ctx.beginPath();
+          ctx.arc(0, 0, p.size / 2.4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      });
+
+      particles = particles.filter(p => p.alpha > 0 && p.y < canvas.height + 30);
+
+      if (particles.length > 0) {
+        animId = requestAnimationFrame(animateConfetti);
+      } else {
+        animId = null;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    confettiBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      clapCount++;
+      clapCountEl.textContent = clapCount;
+      clapBadge.classList.add('scale-110', 'border-studio-lime/60');
+      setTimeout(() => clapBadge.classList.remove('scale-110', 'border-studio-lime/60'), 180);
+      launchConfetti(85);
+    });
+
+    // Jalankan Aplikasi
+    initApp();
+  </script>
+</body>
+</html>
